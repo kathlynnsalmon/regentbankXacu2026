@@ -813,3 +813,68 @@ a.rung:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -28px rgba(1
 @media (max-width: 899px) {
   .jr-people > a.person:last-child:nth-child(odd), .team-row > a.person:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
 }
+
+/* =====================================================================
+   Design kit v1 layer: light + bold caps, ink-tinted lines, pills, glass.
+   Brand layer below is the only place Regent's hex values change.
+   ===================================================================== */
+:root {
+  --c-base: #0F2D4A; --c-paper: #F6F4EC; --c-ink: #0F2D4A; --c-soft: #9DB8D6; --c-accent: #C39A4D;
+  --display: "Inter Tight", "Inter", -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --line-tint: rgb(15 45 74 / .12); --shadow-tint: rgb(15 45 74 / .16);
+  --muted: #4D5A72;
+  --ease-settle: cubic-bezier(.2,.8,.2,1);
+}
+html, body { background: var(--c-paper); -webkit-font-smoothing: antialiased; }
+body { font-size: 16px; line-height: 1.5; }
+p + p { margin-top: .75rem; }
+strong, b { font-weight: 600; }
+
+/* type: every headline mixes weight 300 with the word that matters in 700 */
+.display, .h-hero, .h-section, h1.display, h2.display, h3.display {
+  font-family: var(--display); font-weight: 300; text-transform: uppercase;
+  letter-spacing: -0.035em; line-height: .95;
+}
+.display .gold { font-weight: 700; }
+.section:not(.on-navy) .display .gold, .page-hero:not(.on-navy) .display .gold { color: var(--c-ink); }
+.on-navy .display .gold, .hero2 .display .gold, .statement .display .gold { color: var(--c-accent); }
+.sc-card h3, .card h3, .media-card h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1; }
+
+/* labels: mono, small, lowercase, muted */
+.eyebrow, .kicker, .card .kicker, .rung .tag, .swap th, .section-num, .built-by .label, .sp-k, .tag, .chip, .jumpbar a {
+  font-family: var(--mono); font-weight: 500; letter-spacing: .02em; text-transform: lowercase;
+}
+.eyebrow { font-size: 12px; }
+.kicker, .card .kicker, .rung .tag { font-size: 11px; color: var(--muted); }
+.eyebrow::before { display: none; }
+.stat .num, .statcard .num, .big-num { font-family: var(--mono); font-weight: 200; letter-spacing: -0.06em; }
+
+/* shape: pills for every control, bigger things rounder */
+.btn, .btn-ghost, .chip, .chips button, .seg button, .jumpbar a, .subnav a, .tabbar a, .site-nav a { border-radius: 999px; }
+.btn { min-height: 46px; padding: .75rem 1.25rem; font-family: "Inter", sans-serif; font-weight: 600; gap: .4rem; text-transform: none; letter-spacing: 0; transition: transform .12s ease, opacity .12s, background .12s; }
+.btn:active { transform: scale(.98); }
+:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 2px; border-radius: 6px; }
+.card, .media-card, .aud, .statcard, a.rung, .callout, .jr-week > div { border-radius: 18px; border: 1px solid var(--line-tint); box-shadow: 0 24px 60px -24px var(--shadow-tint); }
+.v-frame, .ba-frame, .spot-img, .rw-laptop { border-radius: 26px; }
+a.person .avatar { box-shadow: 0 14px 30px -16px var(--shadow-tint); }
+hr, .rule { border-color: var(--line-tint); }
+
+/* glass: header and tab bar float, tinted to the page */
+.site-header { background: rgb(246 244 236 / .72); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); border-bottom: 1px solid rgb(15 45 74 / .08); }
+@media (max-width: 899px) {
+  .tabbar { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(.8rem + env(safe-area-inset-bottom)); width: min(94vw, 440px); border-radius: 999px; padding: .35rem;
+    background: rgb(255 255 255 / .55); border: 1px solid rgb(255 255 255 / .85); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .95), 0 24px 60px -24px var(--shadow-tint); }
+  .tabbar a span { font-size: .7rem; text-transform: lowercase; }
+  .tabbar a[aria-current], .tabbar a.on, .tabbar a.active { background: rgb(15 45 74 / .09); font-weight: 600; }
+  main { padding-bottom: 7rem; }
+}
+@media (prefers-reduced-transparency: reduce) { .site-header, .tabbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: #fff; } }
+.site-header { background: rgb(15 45 74 / .78); border-bottom: 1px solid rgb(246 244 236 / .10); }
+@media (max-width: 899px) {
+  .tabbar a { color: var(--muted); }
+  .tabbar a svg { stroke: currentColor; }
+  .tabbar a[aria-current], .tabbar a.on, .tabbar a.active { color: var(--c-ink); }
+}
+@media (prefers-reduced-transparency: reduce) { .site-header { background: var(--c-base); } }
