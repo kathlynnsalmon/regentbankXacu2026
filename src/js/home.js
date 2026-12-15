@@ -57,13 +57,13 @@ addEventListener('hashchange', homeLock); homeLock();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!(h === '' || h === 'home')) { el.remove(); return; }
   if (reduce) el.classList.add('calm');
-  const words = ['ATM', 'Gift', 'First account', 'Creators', 'Campus', 'Playbooks', 'Redesign', 'ORU'];
-  const last = 'Regent <b>&times; ACU</b>';
+  const words = ['Market', 'Brand', 'Creative', 'Austin Christian'];
+  const last = 'Regent <b>Bank</b>';
   const win = el.querySelector('.intro-win');
-  words.forEach((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; s.style.animationDelay = (0.15 + i * 0.18) + 's'; win.appendChild(s); });
-  const f = document.createElement('span'); f.className = 'w last'; f.innerHTML = last; f.style.animationDelay = (0.15 + words.length * 0.18) + 's'; win.appendChild(f);
+  words.forEach((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; s.style.animationDelay = (0.15 + i * 0.7) + 's'; win.appendChild(s); });
+  const f = document.createElement('span'); f.className = 'w last'; f.innerHTML = last; f.style.animationDelay = (0.15 + words.length * 0.7) + 's'; win.appendChild(f);
   document.documentElement.classList.add('intro-on');
-  const L = (0.15 + words.length * 0.18 + 0.3 + 0.7) * 1000;
+  const L = (0.15 + words.length * 0.7 + 0.5 + 1.1) * 1000;
   let done = false;
   function lift() {
     if (done) return; done = true;
