@@ -7,3 +7,10 @@ function applyPhotos() {
     if (PHOTOS[k] && av && !av.querySelector('img')) { av.innerHTML = `<img src="${PHOTOS_SQ[k]}" alt="">`; av.classList.add('has-photo'); }
   });
 }
+
+(function () {
+  document.querySelectorAll('.built-by a.chip[href^="#team/"]').forEach(a => {
+    const k = a.getAttribute('href').split('/')[1];
+    if (PHOTOS_SQ[k] && !a.querySelector('img')) { const i = new Image(); i.src = PHOTOS_SQ[k]; i.alt = ''; a.prepend(i); a.classList.add('with-face'); }
+  });
+})();
