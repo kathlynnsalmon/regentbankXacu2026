@@ -925,7 +925,7 @@ html.intro-on, html.intro-on body { background: #0B1626; }
 .intro.lift { transform: translateY(-112%); border-radius: 0 0 50% 50% / 0 0 22vh 22vh; transition: transform 1s cubic-bezier(.7,0,.2,1), border-radius 1s cubic-bezier(.7,0,.2,1); }
 html.intro-settle .home1 .wrap { animation: settle 1s cubic-bezier(.7,0,.2,1) .05s both; }
 @keyframes settle { from { transform: scale(1.06); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+@media (prefers-reduced-motion: reduce) { .intro.lift { transform: none; border-radius: 0; opacity: 0; transition: opacity .4s ease; } }
 
 /* faces on Built by chips */
 .built-by { flex-wrap: wrap; gap: 8px; }

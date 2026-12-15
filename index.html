@@ -944,7 +944,7 @@ html.intro-on, html.intro-on body { background: #0B1626; }
 .intro.lift { transform: translateY(-112%); border-radius: 0 0 50% 50% / 0 0 22vh 22vh; transition: transform 1s cubic-bezier(.7,0,.2,1), border-radius 1s cubic-bezier(.7,0,.2,1); }
 html.intro-settle .home1 .wrap { animation: settle 1s cubic-bezier(.7,0,.2,1) .05s both; }
 @keyframes settle { from { transform: scale(1.06); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+@media (prefers-reduced-motion: reduce) { .intro.lift { transform: none; border-radius: 0; opacity: 0; transition: opacity .4s ease; } }
 
 /* faces on Built by chips */
 .built-by { flex-wrap: wrap; gap: 8px; }
@@ -3053,9 +3053,8 @@ addEventListener('hashchange', homeLock); homeLock();
   const el = document.getElementById('home-intro'); if (!el) return; document.body.appendChild(el);
   const h = location.hash.replace('#', '');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seen = false; try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
-  if (seen || reduce || !(h === '' || h === 'home')) { el.remove(); return; }
-  try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+  if (!(h === '' || h === 'home')) { el.remove(); return; }
+  if (reduce) el.classList.add('calm');
   const words = ['ATM', 'Gift', 'First account', 'Creators', 'Campus', 'Playbooks', 'Redesign', 'ORU'];
   const last = 'Regent <b>&times; ACU</b>';
   const win = el.querySelector('.intro-win');

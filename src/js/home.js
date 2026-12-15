@@ -55,9 +55,8 @@ addEventListener('hashchange', homeLock); homeLock();
   const el = document.getElementById('home-intro'); if (!el) return; document.body.appendChild(el);
   const h = location.hash.replace('#', '');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seen = false; try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
-  if (seen || reduce || !(h === '' || h === 'home')) { el.remove(); return; }
-  try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+  if (!(h === '' || h === 'home')) { el.remove(); return; }
+  if (reduce) el.classList.add('calm');
   const words = ['ATM', 'Gift', 'First account', 'Creators', 'Campus', 'Playbooks', 'Redesign', 'ORU'];
   const last = 'Regent <b>&times; ACU</b>';
   const win = el.querySelector('.intro-win');
